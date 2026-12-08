@@ -1,0 +1,12 @@
+Kelompok_Umur,2023,2024,2025,Fase_Usia,Growth_23_24,Growth_24_25,Growth_23_25,Selisih_Poin_23_25,Indeks_2023,Indeks_2024,Indeks_2025,Cluster_ID,Kategori_Klaster
+15-19,9.62,9.84,10.46,Remaja & Dewasa Muda (15-24),2.29,6.3,8.73,0.84,100.0,102.29,108.73,1,Klaster 3: Prevalensi Rendah / Pemula (<15%)
+20-24,26.95,27.54,27.26,Remaja & Dewasa Muda (15-24),2.19,-1.02,1.15,0.31,100.0,102.19,101.15,0,Klaster 1: Prevalensi Tinggi (>30%)
+25-29,32.12,32.12,31.81,Usia Produktif Utama (25-49),0.0,-0.97,-0.97,-0.31,100.0,100.0,99.03,0,Klaster 1: Prevalensi Tinggi (>30%)
+30-34,33.65,33.74,33.36,Usia Produktif Utama (25-49),0.27,-1.13,-0.86,-0.29,100.0,100.27,99.14,0,Klaster 1: Prevalensi Tinggi (>30%)
+35-39,35.21,35.7,34.71,Usia Produktif Utama (25-49),1.39,-2.77,-1.42,-0.5,100.0,101.39,98.58,0,Klaster 1: Prevalensi Tinggi (>30%)
+40-44,35.1,35.8,35.67,Usia Produktif Utama (25-49),1.99,-0.36,1.62,0.57,100.0,101.99,101.62,0,Klaster 1: Prevalensi Tinggi (>30%)
+45-49,33.83,34.48,34.37,Usia Produktif Utama (25-49),1.92,-0.32,1.6,0.54,100.0,101.92,101.6,0,Klaster 1: Prevalensi Tinggi (>30%)
+50-54,31.87,32.37,32.12,Pra-Lansia & Lansia (50+),1.57,-0.77,0.78,0.25,100.0,101.57,100.78,0,Klaster 1: Prevalensi Tinggi (>30%)
+55-59,29.35,30.01,29.59,Pra-Lansia & Lansia (50+),2.25,-1.4,0.82,0.24,100.0,102.25,100.82,0,Klaster 1: Prevalensi Tinggi (>30%)
+60-64,27.46,27.97,27.61,Pra-Lansia & Lansia (50+),1.86,-1.29,0.55,0.15,100.0,101.86,100.55,0,Klaster 1: Prevalensi Tinggi (>30%)
+65+,21.86,21.76,20.88,Pra-Lansia & Lansia (50+),-0.46,-4.04,-4.48,-0.98,100.0,99.54,95.52,2,Klaster 2: Prevalensi Menengah (20–30%)
