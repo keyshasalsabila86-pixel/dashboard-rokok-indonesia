@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 from olah_data import jalankan_pengolahan_data
 
 # ==========================================
-# 1. KONFIGURASI HALAMAN & CUSTOM CSS
+# 1. KONFIGURASI HALAMAN & CUSTOM CSS (TEMA PPT)
 # ==========================================
 st.set_page_config(
     page_title="Dashboard Analisis Perokok Tembakau Indonesia (2023–2025)",
@@ -17,87 +17,121 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+    /* Latar belakang utama menyatu dengan slide PPT (#fde4e0) */
     .stApp {
-        background-color: #f8fafc;
+        background-color: #fde4e0;
     }
     .block-container {
         padding-top: 1.8rem;
         padding-bottom: 2.5rem;
         max-width: 1320px;
     }
+    /* Sidebar putih bersih dengan border rose lembut */
     section[data-testid="stSidebar"] {
-        background-color: #ffffff;
-        border-right: 1px solid #e2e8f0;
+        background-color: #fff8f7;
+        border-right: 1px solid #f5c2c7;
     }
+    /* Hero Banner dengan gradasi Maroon (#7d3540) & Coral (#f26a7e) */
     .hero-banner {
-        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        background: linear-gradient(135deg, #7d3540 0%, #9c414f 100%);
         color: #ffffff;
         padding: 22px 28px;
-        border-radius: 12px;
-        border-left: 6px solid #d92d20;
+        border-radius: 14px;
+        border-left: 7px solid #f26a7e;
         margin-bottom: 18px;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 6px 16px rgba(125, 53, 64, 0.14);
+    }
+    .hero-tag {
+        display: inline-block;
+        background-color: #f26a7e;
+        color: #ffffff;
+        padding: 3px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: 0.3px;
     }
     .hero-title {
         font-size: 26px;
-        font-weight: 700;
+        font-weight: 800;
         margin: 0 0 6px 0;
         letter-spacing: -0.3px;
+        color: #ffffff;
     }
     .hero-subtitle {
         font-size: 14px;
-        color: #cbd5e1;
+        color: #fce7ea;
         margin: 0;
     }
     .hero-badge {
         display: inline-block;
-        background-color: rgba(217, 45, 32, 0.22);
-        color: #fca5a5;
-        border: 1px solid rgba(248, 113, 113, 0.4);
+        background-color: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
         padding: 2px 10px;
         border-radius: 999px;
         font-weight: 600;
         font-size: 12.5px;
     }
+    /* Kartu KPI */
     div[data-testid="stMetric"] {
         background-color: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-top: 4px solid #d92d20;
-        border-radius: 10px;
+        border: 1px solid #f5c2c7;
+        border-top: 4px solid #f26a7e;
+        border-radius: 12px;
         padding: 16px 20px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 3px 8px rgba(125, 53, 64, 0.05);
     }
     div[data-testid="stMetricLabel"] {
         font-size: 13px;
-        color: #64748b;
+        color: #8f4752;
         font-weight: 600;
     }
     div[data-testid="stMetricValue"] {
         font-size: 28px;
-        color: #0f172a;
-        font-weight: 700;
+        color: #7d3540;
+        font-weight: 800;
     }
+    /* Kartu Grafik */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #ffffff;
+        border-radius: 12px;
+        border-color: #f5c2c7 !important;
+    }
+    /* Styling Tabs */
     button[data-baseweb="tab"] {
         font-size: 14px;
         font-weight: 600;
-        color: #64748b;
+        color: #8f4752;
         padding: 10px 16px;
     }
     button[data-baseweb="tab"][aria-selected="true"] {
-        color: #d92d20 !important;
-        border-bottom-color: #d92d20 !important;
+        color: #7d3540 !important;
+        border-bottom-color: #f26a7e !important;
+        font-weight: 700;
     }
+    /* Kotak Insight Otomatis */
     .insight-box {
-        background-color: #fef2f2;
-        border-left: 4px solid #d92d20;
+        background-color: #ffffff;
+        border-left: 5px solid #f26a7e;
+        border-top: 1px solid #f5c2c7;
+        border-right: 1px solid #f5c2c7;
+        border-bottom: 1px solid #f5c2c7;
         padding: 12px 16px;
-        border-radius: 6px;
-        color: #7f1d1d;
+        border-radius: 8px;
+        color: #7d3540;
         font-size: 13.5px;
         margin-top: 10px;
     }
 </style>
 """, unsafe_allow_html=True)
+
+# Palet Warna Tema PPT
+WARNA_UTAMA = "#f26a7e"     # Coral Pink PPT
+WARNA_GELAP = "#7d3540"     # Deep Maroon PPT
+WARNA_NETRAL = "#d8a7ae"    # Soft Dusty Rose
+WARNA_AKSEN = "#e05263"     # Crimson Rose
 
 # ==========================================
 # 2. MUAT DATA
@@ -154,18 +188,19 @@ with st.sidebar:
     
     st.markdown("---")
     st.caption(
-        "**Sumber Data:** Badan Pusat Statistik (BPS) — Survei Sosial Ekonomi Nasional (Susenas) "
-        "2023–2025. Indikator penduduk usia 15+ tahun yang merokok tembakau sebulan terakhir."
+        "**Presented by Kelompok 8** · Project Algoritma & Pemrograman Lanjut Python. "
+        "Sumber Data: BPS Susenas (2023–2025)."
     )
 
 # ==========================================
-# 4. HERO HEADER BANNER
+# 4. HERO HEADER BANNER (SELARAS SLIDE JUDUL)
 # ==========================================
 st.markdown(f"""
 <div class="hero-banner">
-    <div class="hero-title">Dashboard Analisis Perokok Tembakau Indonesia</div>
+    <div class="hero-tag">Project Algoritma dan Pemrograman Lanjut Python · Kelompok 8</div>
+    <div class="hero-title">Analisis Persentase Penduduk yang Merokok Tembakau</div>
     <p class="hero-subtitle">
-        Eksplorasi Prevalensi Menurut Kelompok Umur, Klasifikasi Wilayah, dan 38 Provinsi &nbsp;·&nbsp;
+        Berdasarkan Kelompok Umur, Klasifikasi Wilayah, dan 38 Provinsi (2023–2025) &nbsp;·&nbsp;
         <span class="hero-badge">Tahun {tahun_pilih}</span> &nbsp;
         <span class="hero-badge">Sorotan: Usia {umur_sorotan} Tahun</span>
     </p>
@@ -264,7 +299,7 @@ with tab1:
             st.markdown(f"**10 Kelompok Umur Tertinggi ({tahun_pilih})**")
             df_top10 = df_umur.sort_values(by=tahun_pilih, ascending=True).tail(10).copy()
             df_top10["Warna"] = df_top10["Kelompok_Umur"].apply(
-                lambda x: "#d92d20" if x == umur_sorotan else "#94a3b8"
+                lambda x: WARNA_UTAMA if x == umur_sorotan else WARNA_NETRAL
             )
             df_top10["Label_Y"] = "Usia " + df_top10["Kelompok_Umur"]
             
@@ -279,7 +314,7 @@ with tab1:
             ))
             fig_bar.update_layout(
                 xaxis_title="Persentase Perokok (%)",
-                xaxis=dict(range=[0, 44], gridcolor="#f1f5f9"),
+                xaxis=dict(range=[0, 44], gridcolor="#fce7ea"),
                 height=390,
                 margin=dict(l=10, r=45, t=15, b=35),
                 plot_bgcolor="white"
@@ -307,18 +342,18 @@ with tab1:
                 x=tahun_list,
                 y=y_vals,
                 mode="lines+markers+text",
-                line=dict(color="#d92d20", width=3),
-                marker=dict(size=10, color="#d92d20", line=dict(width=2, color="white")),
+                line=dict(color=WARNA_UTAMA, width=3.5),
+                marker=dict(size=10, color=WARNA_GELAP, line=dict(width=2, color="white")),
                 text=[f"{v:.2f}%" for v in y_vals],
                 textposition="top center",
                 fill="tozeroy",
-                fillcolor="rgba(217, 45, 32, 0.08)",
+                fillcolor="rgba(242, 106, 126, 0.14)",
                 cliponaxis=False
             ))
             fig_tren.update_layout(
                 yaxis_title="Persentase (%)",
                 xaxis=dict(type="category", range=[-0.2, 2.2]),
-                yaxis=dict(range=[y_min, y_max], gridcolor="#f1f5f9"),
+                yaxis=dict(range=[y_min, y_max], gridcolor="#fce7ea"),
                 height=355,
                 margin=dict(l=20, r=45, t=20, b=35),
                 plot_bgcolor="white"
@@ -351,9 +386,9 @@ with tab2:
                 hole=0.52,
                 color="Fase_Usia",
                 color_discrete_map={
-                    "Usia Produktif Utama (25-49)": "#d92d20",
-                    "Pra-Lansia & Lansia (50+)": "#1e293b",
-                    "Remaja & Dewasa Muda (15-24)": "#d97706"
+                    "Usia Produktif Utama (25-49)": WARNA_UTAMA,
+                    "Pra-Lansia & Lansia (50+)": WARNA_GELAP,
+                    "Remaja & Dewasa Muda (15-24)": "#f497a5"
                 }
             )
             fig_donut.update_traces(textinfo="label+percent", textposition="outside")
@@ -370,9 +405,9 @@ with tab2:
             df_idx_fase = df_umur.groupby("Fase_Usia")[["Indeks_2023", "Indeks_2024", "Indeks_2025"]].mean().reset_index()
             fig_idx = go.Figure()
             warna_fase = {
-                "Pra-Lansia & Lansia (50+)": "#1e293b",
-                "Remaja & Dewasa Muda (15-24)": "#d92d20",
-                "Usia Produktif Utama (25-49)": "#d97706"
+                "Pra-Lansia & Lansia (50+)": WARNA_GELAP,
+                "Remaja & Dewasa Muda (15-24)": WARNA_UTAMA,
+                "Usia Produktif Utama (25-49)": "#c97b84"
             }
             for _, row in df_idx_fase.iterrows():
                 fase = row["Fase_Usia"]
@@ -381,13 +416,13 @@ with tab2:
                     y=[row["Indeks_2023"], row["Indeks_2024"], row["Indeks_2025"]],
                     mode="lines+markers",
                     name=fase,
-                    line=dict(width=3, color=warna_fase.get(fase, "#64748b")),
+                    line=dict(width=3, color=warna_fase.get(fase, WARNA_NETRAL)),
                     marker=dict(size=8)
                 ))
             fig_idx.update_layout(
                 yaxis_title="Indeks (2023 = 100)",
                 xaxis=dict(type="category"),
-                yaxis=dict(gridcolor="#f1f5f9"),
+                yaxis=dict(gridcolor="#fce7ea"),
                 height=400,
                 legend=dict(orientation="h", yanchor="bottom", y=-0.25, xanchor="center", x=0.5),
                 margin=dict(l=20, r=20, t=25, b=65),
@@ -405,7 +440,7 @@ with tab3:
         with st.container(border=True):
             st.markdown("**Perubahan Relatif per Kelompok Umur (2023–2025)**")
             df_grow = df_umur.sort_values(by="Growth_23_25", ascending=True).copy()
-            df_grow["Warna"] = df_grow["Growth_23_25"].apply(lambda x: "#d92d20" if x > 0 else "#94a3b8")
+            df_grow["Warna"] = df_grow["Growth_23_25"].apply(lambda x: WARNA_UTAMA if x > 0 else WARNA_NETRAL)
             df_grow["Label_Y"] = "Usia " + df_grow["Kelompok_Umur"]
             
             fig_grow = go.Figure(go.Bar(
@@ -419,7 +454,7 @@ with tab3:
             ))
             fig_grow.update_layout(
                 xaxis_title="Pertumbuhan Relatif (%)",
-                xaxis=dict(range=[-6.5, 11.5], gridcolor="#f1f5f9"),
+                xaxis=dict(range=[-6.5, 11.5], gridcolor="#fce7ea"),
                 height=410,
                 margin=dict(l=10, r=40, t=15, b=35),
                 plot_bgcolor="white"
@@ -441,8 +476,8 @@ with tab3:
                 hover_name="Kelompok_Umur",
                 text="Kelompok_Umur",
                 color_discrete_map={
-                    "Kelompok Lain": "#64748b",
-                    f"Usia {umur_sorotan}": "#d92d20"
+                    "Kelompok Lain": WARNA_NETRAL,
+                    f"Usia {umur_sorotan}": WARNA_GELAP
                 },
                 labels={
                     "Growth_23_24": "Pertumbuhan 2023–2024 (%)",
@@ -453,13 +488,13 @@ with tab3:
             fig_scat.update_traces(textposition="top center")
             fig_scat.add_shape(
                 type="line", x0=-4.5, y0=-4.5, x1=7, y1=7,
-                line=dict(color="#94a3b8", width=1, dash="dash")
+                line=dict(color=WARNA_UTAMA, width=1.2, dash="dash")
             )
             fig_scat.update_layout(
                 height=410,
                 margin=dict(l=20, r=20, t=15, b=35),
-                xaxis=dict(gridcolor="#f1f5f9"),
-                yaxis=dict(gridcolor="#f1f5f9"),
+                xaxis=dict(gridcolor="#fce7ea"),
+                yaxis=dict(gridcolor="#fce7ea"),
                 plot_bgcolor="white"
             )
             st.plotly_chart(fig_scat, use_container_width=True)
@@ -485,15 +520,15 @@ with tab4:
             markers=True,
             text="Persentase",
             color_discrete_map={
-                "15-19": "#d92d20",
-                "20-24": "#d97706",
-                "35-39": "#64748b",
-                "40-44": "#1e293b"
+                "15-19": WARNA_UTAMA,
+                "20-24": "#f497a5",
+                "35-39": "#b86b77",
+                "40-44": WARNA_GELAP
             }
         )
         fig_comp.update_traces(texttemplate="%{text:.2f}%", textposition="top center", line=dict(width=3))
         fig_comp.update_xaxes(type="category")
-        fig_comp.update_yaxes(range=[6, 40], gridcolor="#f1f5f9")
+        fig_comp.update_yaxes(range=[6, 40], gridcolor="#fce7ea")
         fig_comp.update_layout(height=350, plot_bgcolor="white", yaxis_title="Persentase Perokok (%)")
         st.plotly_chart(fig_comp, use_container_width=True)
 
@@ -528,20 +563,20 @@ with tab4:
             fig_sim.add_trace(go.Scatter(
                 x=[str(t) for t in tahun_proj], y=bau_vals,
                 mode="lines+markers+text", name="Tanpa Intervensi (Tren Historis)",
-                line=dict(color="#d92d20", width=3, dash="dash"),
+                line=dict(color=WARNA_UTAMA, width=3, dash="dash"),
                 text=[f"{v:.2f}%" for v in bau_vals], textposition="top center"
             ))
             fig_sim.add_trace(go.Scatter(
                 x=[str(t) for t in tahun_proj], y=int_vals,
                 mode="lines+markers+text", name=f"Skenario Intervensi ({target_laju:+.1f}%/thn)",
-                line=dict(color="#059669", width=3),
+                line=dict(color=WARNA_GELAP, width=3),
                 text=[f"{v:.2f}%" for v in int_vals], textposition="bottom center"
             ))
             fig_sim.update_layout(
                 height=310,
                 plot_bgcolor="white",
                 yaxis_title="Prevalensi Remaja (%)",
-                yaxis=dict(range=[min(int_vals) - 2, max(bau_vals) + 2], gridcolor="#f1f5f9"),
+                yaxis=dict(range=[min(int_vals) - 2, max(bau_vals) + 2], gridcolor="#fce7ea"),
                 legend=dict(orientation="h", yanchor="bottom", y=-0.28, xanchor="center", x=0.5),
                 margin=dict(l=20, r=20, t=20, b=50)
             )
@@ -560,42 +595,34 @@ with tab4:
                 value=12,
                 step=1
             )
-            harga_bungkus = st.number_input(
-                "Asumsi Harga per Bungkus (isi 12 batang, Rp):",
-                min_value=15000,
-                max_value=60000,
-                value=30000,
-                step=1000
-            )
             
             if batang_hari < 10:
                 kategori = "Perokok Ringan (< 10 batang/hari)"
-                warna_box = "#fef3c7"
-                warna_teks = "#92400e"
+                warna_box = "#fde4e0"
+                warna_teks = "#7d3540"
             elif batang_hari <= 20:
                 kategori = "Perokok Sedang (10–20 batang/hari)"
-                warna_box = "#ffedd5"
-                warna_teks = "#9a3412"
+                warna_box = "#f9c6ce"
+                warna_teks = "#7d3540"
             else:
                 kategori = "Perokok Berat (> 20 batang/hari)"
-                warna_box = "#fee2e2"
-                warna_teks = "#991b1b"
+                warna_box = "#7d3540"
+                warna_teks = "#ffffff"
 
             st.markdown(
                 f"<div style='background-color:{warna_box}; color:{warna_teks}; padding:12px 16px; "
                 f"border-radius:8px; font-weight:700; margin-top:8px;'>Kategori: {kategori}</div>",
                 unsafe_allow_html=True
             )
+            st.caption("Standar Kementerian Kesehatan RI: Ringan (< 10 batang/hari), Sedang (10–20 batang/hari), Berat (> 20 batang/hari).")
 
         with col_sim_r2:
             batang_minggu = batang_hari * 7
             batang_tahun = batang_hari * 365
-            biaya_tahun = (batang_tahun / 12) * harga_bungkus
             
-            c_m1, c_m2, c_m3 = st.columns(3)
+            c_m1, c_m2 = st.columns(2)
             c_m1.metric("Konsumsi Mingguan", f"{batang_minggu} batang", f"{batang_minggu - 78:+d} vs rata-rata RI", delta_color="inverse")
             c_m2.metric("Konsumsi Tahunan", f"{batang_tahun:,} batang")
-            c_m3.metric("Estimasi Biaya / Tahun", f"Rp {biaya_tahun:,.0f}")
             
             fig_gauge = go.Figure(go.Indicator(
                 mode="gauge+number",
@@ -603,13 +630,13 @@ with tab4:
                 title={"text": "Intensitas Batang / Hari (Ambang Kemenkes)"},
                 gauge={
                     "axis": {"range": [0, 40]},
-                    "bar": {"color": "#1e293b"},
+                    "bar": {"color": WARNA_GELAP},
                     "steps": [
-                        {"range": [0, 10], "color": "#fde68a"},
-                        {"range": [10, 20], "color": "#fdba74"},
-                        {"range": [20, 40], "color": "#fca5a5"}
+                        {"range": [0, 10], "color": "#fde4e0"},
+                        {"range": [10, 20], "color": "#f7a8b4"},
+                        {"range": [20, 40], "color": "#f26a7e"}
                     ],
-                    "threshold": {"line": {"color": "#d92d20", "width": 4}, "thickness": 0.75, "value": 20}
+                    "threshold": {"line": {"color": WARNA_GELAP, "width": 4}, "thickness": 0.75, "value": 20}
                 }
             ))
             fig_gauge.update_layout(height=230, margin=dict(l=20, r=20, t=40, b=10))
@@ -629,9 +656,9 @@ with tab5:
             size="2025",
             text="Kelompok_Umur",
             color_discrete_map={
-                "Klaster 1: Prevalensi Tinggi (>30%)": "#d92d20",
-                "Klaster 2: Prevalensi Menengah (20–30%)": "#1e293b",
-                "Klaster 3: Prevalensi Rendah / Pemula (<15%)": "#d97706"
+                "Klaster 1: Prevalensi Tinggi (>30%)": WARNA_UTAMA,
+                "Klaster 2: Prevalensi Menengah (20–30%)": WARNA_GELAP,
+                "Klaster 3: Prevalensi Rendah / Pemula (<15%)": "#d88a96"
             },
             labels={
                 "2025": "Prevalensi Perokok Tahun 2025 (%)",
@@ -643,8 +670,8 @@ with tab5:
         fig_km.update_layout(
             height=440,
             plot_bgcolor="white",
-            xaxis=dict(gridcolor="#f1f5f9"),
-            yaxis=dict(gridcolor="#f1f5f9")
+            xaxis=dict(gridcolor="#fce7ea"),
+            yaxis=dict(gridcolor="#fce7ea")
         )
         st.plotly_chart(fig_km, use_container_width=True)
 
@@ -663,10 +690,10 @@ with tab6:
                 y=tahun_pilih,
                 color="Wilayah",
                 text=tahun_pilih,
-                color_discrete_map={"Perkotaan": "#64748b", "Perdesaan": "#d92d20"}
+                color_discrete_map={"Perkotaan": WARNA_NETRAL, "Perdesaan": WARNA_UTAMA}
             )
             fig_wil.update_traces(texttemplate="%{text:.2f}%", textposition="outside", width=0.42)
-            fig_wil.update_yaxes(range=[0, 38], title="Persentase Perokok (%)", gridcolor="#f1f5f9")
+            fig_wil.update_yaxes(range=[0, 38], title="Persentase Perokok (%)", gridcolor="#fce7ea")
             fig_wil.update_xaxes(title="")
             fig_wil.update_layout(
                 height=320,
@@ -697,10 +724,10 @@ with tab6:
                 y="Provinsi",
                 orientation="h",
                 text=tahun_pilih,
-                color_discrete_sequence=["#d92d20"]
+                color_discrete_sequence=[WARNA_UTAMA]
             )
             fig_top_p.update_traces(texttemplate="%{text:.2f}%", textposition="outside", cliponaxis=False)
-            fig_top_p.update_xaxes(range=[0, 42], gridcolor="#f1f5f9")
+            fig_top_p.update_xaxes(range=[0, 42], gridcolor="#fce7ea")
             fig_top_p.update_layout(
                 height=410,
                 plot_bgcolor="white",
@@ -720,10 +747,10 @@ with tab6:
                 y="Provinsi",
                 orientation="h",
                 text=tahun_pilih,
-                color_discrete_sequence=["#64748b"]
+                color_discrete_sequence=[WARNA_NETRAL]
             )
             fig_bot_p.update_traces(texttemplate="%{text:.2f}%", textposition="outside", cliponaxis=False)
-            fig_bot_p.update_xaxes(range=[0, 42], gridcolor="#f1f5f9")
+            fig_bot_p.update_xaxes(range=[0, 42], gridcolor="#fce7ea")
             fig_bot_p.update_layout(
                 height=410,
                 plot_bgcolor="white",
@@ -759,11 +786,11 @@ with tab6:
             color="Provinsi",
             markers=True,
             text="Persentase",
-            color_discrete_sequence=["#d92d20", "#1e293b"]
+            color_discrete_sequence=[WARNA_UTAMA, WARNA_GELAP]
         )
         fig_duel.update_traces(texttemplate="%{text:.2f}%", textposition="top center", line=dict(width=3))
         fig_duel.update_xaxes(type="category")
-        fig_duel.update_yaxes(gridcolor="#f1f5f9")
+        fig_duel.update_yaxes(gridcolor="#fce7ea")
         fig_duel.update_layout(height=340, plot_bgcolor="white", yaxis_title="Persentase (%)")
         st.plotly_chart(fig_duel, use_container_width=True)
 
