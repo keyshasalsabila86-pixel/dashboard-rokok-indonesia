@@ -176,7 +176,7 @@ with st.sidebar:
     )
     
     st.markdown("---")
-    st.markdown("### Ekspor Data Bersih")
+    st.markdown("### Data Konsumsi Penduduk")
     csv_export = df_umur.to_csv(index=False).encode("utf-8")
     st.download_button(
         label="Unduh Data Kelompok Umur (.csv)",
